@@ -377,18 +377,18 @@ footer{border-top:1px solid var(--rule);padding:20px 0;font-size:14px;color:var(
     <!-- 3 -->
     <article class="project" id="teleop-arm">
       <header class="p-head">
-        <h3>4-DoF teleoperated arm with IMU and flex sensors</h3>
+        <h3>Glove-controlled robotic arm with IMU and flex sensors</h3>
         <p class="p-when num">Jan to Mar 2026</p>
         <p class="p-role"><b>Embedded Lead</b>, ECE 167 Sensing &amp; Sensor Technologies final project, team of 4</p>
       </header>
       <div class="p-body">
         <div class="p-text">
-          <p>A wearable controller that makes a robotic arm copy your hand. IMU orientation and flex/force readings map 1:1 to servo commands, so the arm mimics the operator's motion.</p>
+          <p>A sensor glove that makes a robotic arm copy your hand. Bend your index finger and the gripper closes. Turn or tilt your wrist and the BNO055 IMU on the back of the glove drives the base and arm servos. A force sensor on the gripper watches the grip force, so the arm can hold an object without crushing it.</p>
           <h4>What I did</h4>
           <ul>
             <li>Wrote interrupt-driven C firmware on an STM32F411RE reading the IMU, flex/FSR, encoder and ultrasonic sensors over I²C, ADC, PWM and interrupts.</li>
             <li>Calibrated the IMU with bias/scale correction and ellipsoid fitting, then cleaned the signals with IIR filtering and regression.</li>
-            <li>Co-designed dual-buck power distribution with per-servo decoupling.</li>
+            <li>Co-designed the servo power: two buck converters step a 20 V supply down to 6 V, with a 470 µF capacitor on each servo. That let four servos pull more than 6 A at stall from a bench supply limited to 2.3 A.</li>
           </ul>
           <p class="bug"><b>Hardest problem</b>Servo jitter. I reworked the control loop with a deadband, low-pass filtering and rate limiting until the arm held still when my hand did.</p>
         </div>
@@ -397,14 +397,20 @@ footer{border-top:1px solid var(--rule);padding:20px 0;font-size:14px;color:var(
           <dl class="specs">
             <dt>&lt; 30 s</dt><dd>pick and place, twice as fast as required</dd>
             <dt>3.75°</dt><dd>encoder resolution</dd>
-            <dt>&gt; 6 A</dt><dd>stall current with the supply voltage holding</dd>
+            <dt>&gt; 6 A</dt><dd>servo stall current from a 2.3 A bench supply</dd>
+            <dt>2 blocks</dt><dd>picked up and stacked without a drop</dd>
           </dl>
         </aside>
       </div>
-      <div class="strip" aria-label="Photos and videos of the 4-DoF arm">
+      <div class="strip" aria-label="Photos and videos of the glove-controlled arm">
         <figure class="wide" style="--r:1.7778"><button class="open" type="button" data-type="video" data-src="media/4dof-hand-control.mp4" data-cap="The arm follows the glove"><img src="media/4dof-hand-control-poster.jpg" alt="" loading="lazy"><span class="play">1:06</span><span class="cap">The arm follows the glove</span></button></figure>
         <figure style="--r:.5625"><button class="open" type="button" data-type="video" data-src="media/4dof-pick-place.mp4" data-cap="Pick and place"><img src="media/4dof-pick-place-poster.jpg" alt="" loading="lazy"><span class="play">0:37</span><span class="cap">Pick and place</span></button></figure>
         <figure style="--r:1.2211"><button class="open" type="button" data-type="img" data-src="media/4dof-system.jpg" data-cap="Bench setup: supplies, STM32 board, sensor glove"><img src="media/4dof-system.jpg" alt="The 4-DoF arm on a bench with a power supply, STM32 boards and the sensor glove" loading="lazy"><span class="cap">Bench setup: supplies, STM32 board, sensor glove</span></button></figure>
+      </div>
+      <div class="strip">
+        <figure style="--r:1.3333"><button class="open" type="button" data-type="img" data-src="media/4dof-glove.jpg" data-cap="The glove: flex sensor on the index finger, IMU on the back"><img src="media/4dof-glove.jpg" alt="The sensor glove with a flex sensor sewn along the index finger and a BNO055 IMU on the back of the hand" loading="lazy"><span class="cap">The glove: flex sensor on the index finger, IMU on the back</span></button></figure>
+        <figure style="--r:.75"><button class="open" type="button" data-type="img" data-src="media/4dof-bucks.jpg" data-cap="20 V supply into two 6 V buck converters"><img src="media/4dof-bucks.jpg" alt="A bench power supply set to 20 V feeding two buck converter modules" loading="lazy"><span class="cap">20 V supply into two 6 V buck converters</span></button></figure>
+        <figure style="--r:1.3333"><button class="open" type="button" data-type="img" data-src="media/4dof-caps.jpg" data-cap="A 470 µF capacitor for each servo"><img src="media/4dof-caps.jpg" alt="Hand-soldered perfboard with four 470 µF capacitors between the buck converters and the servo leads" loading="lazy"><span class="cap">A 470 µF capacitor for each servo</span></button></figure>
       </div>
       <p class="credit">Team photos and video, ECE 167 group.</p>
     </article>
